@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: taskvault_db
+    environment:
+      POSTGRES_DB: taskvault
+      POSTGRES_USER: taskvault
+      POSTGRES_PASSWORD: taskvault
+    ports:
+      - "5432:5432"
+    volumes:
+      - taskvault_pgdata:/var/lib/postgresql/data
+
+volumes:
+  taskvault_pgdata:
